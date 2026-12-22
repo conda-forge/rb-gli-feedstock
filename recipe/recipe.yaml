@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  name: gli
+  version: "2.22.2"
+  ruby_min: "3.3"
+
+package:
+  name: rb-gli
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 580e8d6c88b0f0f0cb8e8b2ca18c3485ed0f742cece855de46bf8e36202f5db0
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/gli.rb
+        - share/rubygems/bin/gli
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r gli -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r gli -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/gli
+  license: Apache-2.0
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: Build command-suite CLI apps that are awesome. Bootstrap your app, add commands, options and documentation while maintaining a well-tested idiomatic command-line app
+  documentation: https://www.rubydoc.info/gems/gli
+  repository: https://github.com/davetron5000/gli
+
+extra:
+  recipe-maintainers:
+    - conda-forge/ruby
+    - pierrsc
